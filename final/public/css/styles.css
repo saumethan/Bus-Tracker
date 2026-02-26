@@ -1,219 +1,306 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+/* modern minimal stylesheet */
 
-/* =-=-=-= FONTS & BASE STYLING =-=-=-= */
-* {
-    font-family: "Poppins", sans-serif;
-    scrollbar-color: #888 transparent;
-    scrollbar-width: thin;
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --bg: #fafafa;
+    --fg: #333;
+    --primary: #0056d6;
+    --secondary: #6c757d;
+    --card-bg: #ffffff;
+    --radius: 8px;
+    --transition: 0.3s;
 }
 
-body {
-    overflow-x: hidden;
-}
-
-/* =-=-=-= NAVIGATION BAR =-=-=-= */
-nav {
-    display: flex !important;  
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    height: 100px;
-    box-shadow: 1px 1px 2px 1px rgba(94, 93, 93, 0.8);
-    padding: 0 10px;
-}
-
-.navbar {
-    font-weight: 600; 
-    font-size: 17.5px;
-    position: sticky; 
-    top: 0;
-    width: 100%;
-    z-index: 1000; 
-}
-
-.navbar-collapse {
-    background-color: white;
-    z-index: 1050;  
-}
-
-.navbar-nav {
-    padding: 1rem; 
-}
-
-nav ul {
-    list-style-type: none;
-    margin: 0;
-    display: flex; 
-    gap: 20px;
-    padding-right: 10px;
-}
-
-nav a {
-    padding-right: 20px; 
-    text-decoration: none;
-    display: inline-block;
-    color: black;
-    font-size: 17.5px;
-    font-weight: 550;
-    transition: color 0.1s ease;
-}
-
-nav li#active a {
-    color: rgb(160, 158, 158);;  
-}
-
-nav a:hover {
-    color: rgb(160, 158, 158);
-}
-
-nav img {
-    width: 80px;
-    height: 80px;
-}
-
-nav #title {
-    font-weight: 550;
-    font-size: 35px; 
-    margin-left: 0;
-    text-align: left; 
-    flex-grow: 1; 
-    flex-shrink: 0; 
-    white-space: nowrap;
-    padding-left: 10px;
-}
-
-/* =-=-=-= MAIN STRUCTURE =-=-=-= */
-main {
-    min-height: 100vh;
-}
-
-.index-page {
-    overflow: hidden;
-}
-
-aside {
-    width: 25%;
-    height: auto;
-}
-
-/* =-=-=-= LOGIN PAGE =-=-=-= */
-.login-page {
-    overflow: hidden;
-}
-
-.login-register {
-    background-image: url("../images/Busmap.png");
-    background-color: #f0f0f0;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    min-height: 100vh;
-    display: flex;
-    align-items: flex-start; 
-    justify-content: center;
-    padding-top: 10vh;
-    padding-bottom: 5vh;
+/* reset and base */
+*, *::before, *::after {
     box-sizing: border-box;
 }
 
-#login-container {
-    width: 100%;
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    color: var(--fg);
+    background-color: var(--bg);
+    line-height: 1.6;
+}
+
+img {max-width:100%;height:auto;display:block;}
+
+a {color: var(--primary); text-decoration: none; transition: color var(--transition);}
+a:hover {color: darken(var(--primary),10%);}
+
+/* container helpers */
+.container, .container-fluid {
+    width: 95%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+main {padding: 2rem 0;}
+
+/* navigation */
+nav {
     display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1rem;
+    height: 60px;
+    background: var(--card-bg);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-brand, .brand {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--fg);
+    display: flex;
+    align-items: center;
+}
+
+nav .nav-link {
+    padding: 0 0.75rem;
+    font-weight: 500;
+    color: var(--fg);
+    transition: color var(--transition);
+}
+nav .nav-link.active,
+nav .nav-link:hover {
+    color: var(--primary);
+}
+
+/* form cards */
+.card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    padding: 1.5rem;
+}
+
+button,
+.btn {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background var(--transition), opacity var(--transition);
+}
+
+.btn-primary {background: var(--primary); color:#fff;}
+.btn-secondary {background: var(--secondary); color:#fff;}
+.btn-outline-secondary {
+    background: transparent;
+    color: var(--secondary);
+    border: 1px solid var(--secondary);
+}
+.btn-sm {padding:0.25rem 0.5rem; font-size:0.85rem;}
+
+button:hover, .btn:hover {opacity:0.9;}
+
+input, select, textarea {
+    width: 100%;
+    padding: 0.75rem;
+    margin-top: 1rem;
+    border: 1px solid #ccc;
+    border-radius: var(--radius);
+}
+
+.error-message {color:red; font-weight:600; font-size:0.9rem; text-align:center; margin-top:1rem;}
+
+/* login/create pages */
+.login-register {
+    background: var(--bg);
+    min-height: calc(100vh - 60px);
+    display: flex;
+    align-items: center;
     justify-content: center;
+    padding: 2rem;
 }
 
 #login-section {
-    width: 30vw;
-    background-color: #fff;
-    border-radius: 20px;
-    padding: 3vh 2vw 2vh;
-    box-shadow: 0px 4px 4px rgba(37, 36, 36, 0.8);
-    max-width: 500px;
-}
-
-#login-section h1 {
-    text-align: center;
-}
-
-#login-section form {
-    margin: auto;
-    width: 70%;
-}
-
-#login-section input {
-    padding-left: 10px;
     width: 100%;
-    height: 5vh;
-    margin-top: 2vh;
-    border-radius: 5px;
-    border: 1px solid #ccc;
+    max-width: 360px;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    padding: 2rem;
 }
 
-#login-button {
-    transition-duration: 0.4s;
-    width: 100%;
-    height: 5vh;
-    margin-top: 2vh;
-    border-radius: 5px;
+#login-section h1 {text-align:center; margin-bottom:1.5rem;}
+#login-button {width:100%; margin-top:1.5rem;}
+
+#login-section p {text-align:center; margin-top:1rem;}
+
+/* map layout */
+#index-map, #map {height: calc(100vh - 60px);}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -0.5rem;
+}
+.col-12, .col-md-9, .col-md-3 {
+    padding: 0 0.5rem;
+}
+.col-12 {flex:0 0 100%;}
+@media(min-width:768px) {
+    .col-md-9 {flex:0 0 75%;}
+    .col-md-3 {flex:0 0 25%;}
+}
+
+aside {background: var(--card-bg); padding: 1rem;}
+
+.search-container {margin-bottom:1rem;}
+.search-form {
+    display: flex;
+    gap: 0.5rem;
+}
+.search-container input {border-radius:var(--radius); flex:1;}
+.search-container button {border-radius:var(--radius);}
+
+/* cookie alert */
+.cookiealert {
+    position: fixed;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--card-bg);
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+}
+.cookiealert span {margin-right:1rem;}
+.cookiealert .btn {margin-left:0.5rem;}
+
+/* 404 page */
+#container-404 {padding:4rem 0;}
+#container-404 .logo {max-width:200px;}
+#container-404 h1 {font-size:2.5rem; margin-top:1rem;}
+#container-404 p {margin:1rem 0;}
+.btn-home {margin-top:1rem;}
+
+/* footer */
+.footer-container {text-align:center; padding:1rem 0; background: var(--card-bg); font-size:0.9rem;}
+.footer-container a {color: var(--secondary);}
+.footer-container a:hover {color: var(--primary);}
+
+/* utility classes */
+.text-center {text-align:center;}
+.mt-1 {margin-top:0.25rem;}
+.mt-2 {margin-top:0.5rem;}
+.mt-3 {margin-top:1rem;}
+.mt-5 {margin-top:3rem;}
+.mb-1 {margin-bottom:0.25rem;}
+.mb-0 {margin-bottom:0;}
+.mb-5 {margin-bottom:3rem;}
+.my-5 {margin:3rem 0;}
+.py-4 {padding-top:1rem; padding-bottom:1rem;}
+.px-3 {padding-left:1rem; padding-right:1rem;}
+.pt-0 {padding-top:0;}
+.pt-sm-5 {padding-top:3rem;}
+
+.d-flex {display:flex;}
+.justify-content-between {justify-content:space-between;}
+.justify-content-center {justify-content:center;}
+.align-items-center {align-items:center;}
+
+.fs-4 {font-size:1.5rem;}
+
+/* form helpers */
+.form-group {margin-bottom:1rem;}
+.form-control, .form-select, .form-range {width:100%; padding:0.5rem; border:1px solid #ccc; border-radius:var(--radius);}
+.form-range {padding:0; margin-top:0.5rem;}
+
+/* list group for settings */
+.list-group {border: none; margin:0; padding:0;}
+.list-group-item {border-bottom:1px solid #eee; padding:1rem 0.75rem;}
+.list-group-item:last-child {border-bottom:none;}
+.shadow {box-shadow:0 2px 8px rgba(0,0,0,0.05);}
+
+.text-muted {color:#6c757d;}
+.text-danger {color:#dc3545;}
+
+.btn-light {background:#f8f9fa; color:#212529;}
+.btn-danger {background:#dc3545; color:#fff;}
+
+/* navigation toggler for mobile */
+.menu-toggle {
+    display: none;
+    background: none;
     border: none;
-    color: black;
-    background-color: rgb(216, 216, 216);
-}
-
-#login-button:hover {
-    background-color: rgb(73, 73, 73);
-    color: white;
-}
-
-#login-section p {
-    padding-top: 10px;
-    text-align: center;
-}
-
-.error-message {
-    color: red;
-    font-weight: bold;
-    margin-top: 15px;
-    font-size: 15px;
-    text-align: center;
-}
-
-/* =-=-=-= MAP & CONTROLS =-=-=-= */
-#map {
-    height: 100vh;
-    background-color: lightgray;
-}
-
-.leaflet-control-attribution {
-    font-size: 8px !important;
-}
-
-#bus-data {
-    max-height: 100vh;
-    overflow-y: scroll;
-}
-
-.map-button, .map-button-reset {
-    background: #C9C6C2;
-    border-radius: 5px;
-    padding: 2px;
+    font-size: 1.5rem;
     cursor: pointer;
-    z-index: 500;
 }
 
+.nav-links {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 1rem;
+}
+
+@media (max-width: 768px) {
+    .menu-toggle {display: block;}
+    .nav-links {
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: var(--card-bg);
+        flex-direction: column;
+        display: none;
+        padding: 1rem 0;
+    }
+    .nav-links.open {display: flex;}
+}
+
+/* user dropdown */
+.user-menu {position: relative;}
+.user-menu .dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 0;
+    min-width: 120px;
+}
+.user-menu:hover .dropdown {display: block;}
+.dropdown-item {
+    display: block;
+    padding: 0.5rem 1rem;
+    color: var(--fg);
+    text-decoration: none;
+}
+
+/* map button controls (kept for leaflet) */
 .map-button button, .map-button-reset button {
     position: relative;
-    width: 30px; 
-    height: 30px; 
+    width: 30px;
+    height: 30px;
     background-color: #ffffff;
     color: rgb(0, 0, 0);
     border: none;
     border-radius: 3px;
-    padding: 8px 16px;
+    padding: 8px;
     cursor: pointer;
-    font-size: 14px; 
-    display: flex;                  
-    align-items: center;            
+    font-size: 14px;
+    display: flex;
+    align-items: center;
     justify-content: center;
 }
 
@@ -222,23 +309,23 @@ aside {
 }
 
 .leaflet-top, .leaflet-bottom {
-    z-index: 500 !important; 
+    z-index: 500 !important;
 }
 
 .user-location-marker {
     width: 18px;
     height: 18px;
-    background-color: #4285f4; 
-    border: 2px solid white;  
-    border-radius: 50%;        
-    box-shadow: 0 0 18px rgba(66, 133, 244, 0.6); 
+    background-color: #4285f4;
+    border: 2px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 18px rgba(66, 133, 244, 0.6);
     position: relative;
 }
 
 .user-location-marker::after {
     content: "";
     width: 6px;
-    height: 6px; 
+    height: 6px;
     border-radius: 50%;
     position: absolute;
     top: 50%;
@@ -246,7 +333,7 @@ aside {
     transform: translate(-50%, -50%);
 }
 
-/* =-=-=-= BUS TIMES PANEL =-=-=-= */
+/* bus times panel */
 .bus-time-record {
     width: 100%;
     justify-content: space-between;
@@ -254,7 +341,7 @@ aside {
     flex-wrap: nowrap;
     margin: 0;
     align-items: center;
-    padding: 10px !important;
+    padding: 10px;
     border-bottom: 1px solid #ddd;
     cursor: pointer;
 }
@@ -302,333 +389,9 @@ button.btn-link.number:hover {
     text-decoration: none; 
 }
 
-/* =-=-=-= SCROLL BAR STYLING =-=-=-= */
-::-webkit-scrollbar {
-    width: 8px;
-    background: transparent;
-}
+/* simple mobile adjustments */
+@media (max-width: 768px) {
+    .row {flex-direction: column;}
+    #map {height: 60vh;}
+    aside {width:100%; padding:1rem;}
 
-::-webkit-scrollbar-thumb {
-    background: #888;
-    border-radius: 4px;
-}
-
-/* =-=-=-= FOOTER =-=-=-= */
-footer {
-    background-color: white;
-    text-align: center;
-    padding: 10px 0;
-    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
-}
-
-footer p {
-    font-size: 0.8rem;
-    margin: 0; 
-}
-
-#footer-link {
-    text-decoration: none;
-    color: black;
-}
-
-
-/* =-=-=-= NOTIFICATIONS =-=-=-= */
-#notification-container {
-    position: fixed;
-    bottom: 20px;
-    left: 20px;
-    z-index: 9999;
-}
-
-.notification {
-    padding: 10px 15px;
-    margin-bottom: 10px;
-    border-radius: 4px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-    opacity: 0;
-    transition: opacity 0.3s ease-in-out;
-}
-
-.notification-warning {
-    background-color: #fcf8e3;
-    border-left: 4px solid #f0ad4e;
-}
-
-.notification-error {
-    background-color: #f2dede;
-    border-left: 4px solid #d9534f;
-}
-
-.notification-info {
-    background-color: #d9edf7;
-    border-left: 4px solid #5bc0de;
-}
-
-/* =-=-=-= 404 PAGE =-=-=-= */
-#container-404 {
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-}
-
-#logo-404 {
-    width: 300px;;
-    margin-bottom: 2rem;
-
-}
-
-/* =-=-=-= REFRESH BUTTON =-=-=-= */
-@keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-}
-
-.spinning {
-    animation: spin 1s linear;
-    display: inline-block;
-}
-
-/* =-=-=-= RESPONSIVE PHONES =-=-=-= */
-@media (max-width: 652px) {
-    /* MAIN HTML ELEMENTS */
-    main {
-        padding: 0;
-    }
-
-    aside {
-        width: 100%;
-    }
-
-    header nav{
-        height: 80px;
-    }
-
-    nav img {
-        width: 50px;
-        height: 50px;
-    }
-
-    footer {
-        visibility: hidden;
-        display: none;
-        height: 0;
-    }
-
-    /* =-=-=-= Notification popups =-=-=-= */
-    #notification-container {
-        visibility: hidden;
-    }
-
-    /* RESIZABLE BUS DATA PANEL */
-    .row {
-        display: flex;
-        flex-direction: column;
-        height: 100vh;
-    }
-
-    #map {
-        flex: 1;
-        position: relative;
-        z-index: 1;
-        height: calc(100vh - 80px - 200px);
-        transition: height 0.2s ease;
-        min-height: 20vh;
-        display: block !important;
-    }
-
-    aside.col-md-3 {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        z-index: 10;
-        width: 100%;
-        height: 200px; 
-        min-height: 35px;
-        max-height: 80vh;
-        transition: height 0.2s ease;
-        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
-        border-top-left-radius: 8px;
-        border-top-right-radius: 8px;
-    }
-
-    #bus-data {
-        resize: vertical;
-        overflow-y: scroll;
-        direction: rtl; /* trick to move the scrollbar to the left to make the div scrollable along with being resizable */
-    }
-
-    #bus-data>* {
-        direction: ltr;
-    }
-
-    .search-container {
-        padding-top: 10px;
-    }
-
-    aside.col-md-3::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 14.5px;
-        background-color: #838383;
-        border-top-left-radius: 8px;
-        border-top-right-radius: 8px;
-        cursor: ns-resize;
-    }
-
-    aside.col-md-3::after {
-        content: "=";
-        position: absolute;
-        top: 0;
-        left: 50%;
-        transform: translateX(-50%);
-        color: white;
-        font-size: 12px;
-        pointer-events: none;
-    }
-
-    #bus-data::-webkit-scrollbar { /* hide scrollbar for chrome, safari and opera */
-        display: none;
-    }
-    
-    #bus-data { /* hide scrollbar for ie, edge and firefox */
-        -ms-overflow-style: none;
-        scrollbar-width: none;
-    }
-
-    /* LOGIN PAGE CSS */
-
-    #login-section {
-        width: 90vw;
-        max-width: none;
-        padding: 4vh 5vw;
-    }
-
-    #login-section form {
-        width: 100%;
-    }
-
-    #login-button {
-        font-size: 16px;
-    }
-
-
-    /* INDEX PAGE CSS */
-    .index-page {
-        body {
-            overflow: hidden;
-        }
-
-        header {
-            background-color: transparent;
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            box-shadow: none;
-            height: auto;
-        }
-
-        .navbar-toggler:focus {
-            outline: none;
-            box-shadow: none;
-        }
-        
-        .navbar-toggler {
-            position: relative;
-            z-index: 3000;
-        }
-
-        nav .logo {
-            height: 0;
-            visibility: hidden;
-        }
-        
-        .navbar {
-            background-color: transparent !important;
-            box-shadow: none !important;
-            padding: 0;
-            height: 0;
-        }
-        
-        .navbar .container-fluid {
-            justify-content: flex-end;
-        }
-
-        .navbar-brand {
-            padding: 0;
-        }
-        
-        .navbar-toggler {
-            background: #C9C6C2 !important;
-            border-radius: 5px !important;
-            padding: 2px;
-            cursor: pointer;
-            border: none;
-            position: absolute;
-            top: 10px;
-            right: 2px;
-            width: 36px;
-            height: 36px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            pointer-events: auto;
-            z-index: 9998; 
-        }
-        
-        .navbar-toggler-icon {
-            background-color: white; 
-            color: black; 
-            border: none;
-            border-radius: 3px;
-            padding: 16px; 
-            cursor: pointer;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%; 
-            height: 100%;
-        }
-        
-        .navbar-collapse {
-            background-color: white;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            z-index: 9997 !important;
-        }
-        
-        nav img {
-            width: 50px;
-            height: 50px;
-        }
-
-        .leaflet-top .map-button-reset {
-            margin-top: 55px !important; 
-            z-index: 9999 !important;
-        }
-        
-        footer {
-            visibility: hidden;
-            display: none;
-            height: 0;
-        }
-    }
-}
-
-/* Fix styling issues on weird-sized screens (basically just default to desktop view) */
-@media (min-width: 652px) {
-    #map {
-        height: 90vh;
-    }
-    #bus-data {
-        max-height: 90vh;
-    }
-}

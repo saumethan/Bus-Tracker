@@ -9,19 +9,19 @@
     <header>
         <%- include("../partials/header") %>
     </header>
-    <main class="container-fluid">
+    <main class="container">
         <div class="row">
             <!-- Map -->
             <div id="map" class="col-md-9 col-12"></div>
             <!-- Sidebar / Bus Data -->
-            <aside class="col-md-3 col-12 bg-light p-3">
+            <aside class="col-md-3 col-12">
                 <div class="search-container mb-3">
-                    <form id="searchForm" class="d-flex">
-                        <input type="text" class="form-control me-2" placeholder="Route" name="search" id="routeSearch">
+                    <form id="searchForm" class="search-form">
+                        <input type="text" placeholder="Route" name="search" id="routeSearch">
                         <button type="submit" class="btn btn-outline-secondary"><i class="fa fa-search"></i></button>
                     </form>
                 </div>
-                <div id="bus-data" class="overflow-auto"></div>
+                <div id="bus-data"></div>
             </aside>
         </div>
         <%- include("../partials/cookieAlert") %>

@@ -1,58 +1,43 @@
 <!-- views/partials/header.ejs -->
 
 <header>
-    <nav class="navbar navbar-expand-lg navbar-light bg-white">
-        <div class="container-fluid p-0">
-            <a class="navbar-brand d-flex align-items-center ms-2 logo" href="/">
-                <img src="images/logo.png" alt="Logo" class="me-2">
-                Bus Tracker
-            </a>
-    
-            <!-- Toggler -->
-            <button class="navbar-toggler me-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-    
-            <!-- Navbar content aligned to the right -->
-            <div class="collapse navbar-collapse rounded-4 rounded-top-0" id="navbarSupportedContent">
-                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 p-4">  
-                    <li class="nav-item">
-                        <a class="nav-link <%= page === 'map' ? 'active' : '' %>" href="/">Map</a>
-                    </li>
-
-                    <% if (loggedIn) { %>
-                        <li class="nav-item">
-                            <a class="nav-link <%= page === 'settings' ? 'active' : '' %>" href="/settings">Settings</a>
-                        </li>
-                    <% } %>
-
-                    <% if (!isMobile) { %>
-                        <!-- login dropdown -->
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="fa-solid fa-user"></i> 
-                            </a>
-                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown"> 
-                                <% if (!loggedIn) { %>
-                                    <li><a class="dropdown-item" href="/login">Login</a></li>
-                                <% } else { %>
-                                    <li><a class="dropdown-item" href="/settings/logout">Sign Out</a></li>
-                                <% } %>
-                            </ul>
-                        </li>
-                    <% } else { %>
+    <nav>
+        <a class="brand" href="/">
+            <img src="images/logo.png" alt="Logo" style="height:24px; margin-right:8px; vertical-align:middle;">
+            BusTracker
+        </a>
+        <button class="menu-toggle" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+        <ul class="nav-links">
+            <li><a class="nav-link <%= page === 'map' ? 'active' : '' %>" href="/">Map</a></li>
+            <% if (loggedIn) { %>
+                <li><a class="nav-link <%= page === 'settings' ? 'active' : '' %>" href="/settings">Settings</a></li>
+            <% } %>
+            <% if (!isMobile) { %>
+                <li class="user-menu">
+                    <a class="nav-link" href="#"><i class="fa-solid fa-user"></i></a>
+                    <ul class="dropdown">
                         <% if (!loggedIn) { %>
-                            <li class="nav-item">
-                                <a class="nav-link <%= page === 'login' ? 'active' : '' %>" href="/login">Login</a>
-                            </li>
+                            <li><a class="dropdown-item" href="/login">Login</a></li>
                         <% } else { %>
-                            <li class="nav-item">
-                                <a class="nav-link" href="/settings/logout">Sign Out</a>
-                            </li>
+                            <li><a class="dropdown-item" href="/settings/logout">Sign Out</a></li>
                         <% } %>
-                    <% } %>                    
-                </ul>
-            </div>
-        </div>
+                    </ul>
+                </li>
+            <% } else { %>
+                <% if (!loggedIn) { %>
+                    <li><a class="nav-link <%= page === 'login' ? 'active' : '' %>" href="/login">Login</a></li>
+                <% } else { %>
+                    <li><a class="nav-link" href="/settings/logout">Sign Out</a></li>
+                <% } %>
+            <% } %>
+        </ul>
     </nav>
 </header>
+<script>
+// simple menu toggle without bootstrap
+document.addEventListener('DOMContentLoaded', function() {
+    const toggler = document.querySelector('.menu-toggle');
+    const links = document.querySelector('.nav-links');
+    toggler && toggler.addEventListener('click', () => links.classList.toggle('open'));
+});
+</script>

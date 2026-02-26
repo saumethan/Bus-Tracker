@@ -12,15 +12,15 @@
             <div id="login-section">
                 <h1>Login</h1>
                 <form action="/login/userlogin" method="POST">
-                    <input type="email" placeholder="Email" name="uname" required><br>
-                    <input type="password" placeholder="Password" name="upass" required><br>
+                    <input type="email" placeholder="Email" name="uname" required>
+                    <input type="password" placeholder="Password" name="upass" required>
 
                     <% if (typeof error !== "undefined") { %>
                         <div class="error-message"><%= error %></div>
                     <% } %>
 
                     <button id="login-button" type="submit">Submit</button>
-                    <p>Don't have an account? <a style="text-decoration: none;"href="/create">Create one!</a></p>
+                    <p>Don't have an account? <a style="text-decoration: none;" href="/create">Create one!</a></p>
                 </form>
             </div>
         </div>

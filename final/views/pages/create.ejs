@@ -12,17 +12,17 @@
             <div id="login-section">
                 <h1>Create Account</h1>
                 <form action="/create/createUser" method="POST">
-                    <input type="text" placeholder="First Name" name="first" required><br>
-                    <input type="text" placeholder="Last Name" name="last" required><br>
-                    <input type="email" placeholder="Email" name="email" required><br>
-                    <input type="password" placeholder="Password" name="password" required><br>
+                    <input type="text" placeholder="First Name" name="first" required>
+                    <input type="text" placeholder="Last Name" name="last" required>
+                    <input type="email" placeholder="Email" name="email" required>
+                    <input type="password" placeholder="Password" name="password" required>
 
                     <% if (typeof error !== "undefined") { %>
                         <div class="error-message"><%= error %></div>
                     <% } %>
 
                     <button id="login-button" type="submit">Create</button>
-                    <p>Already have an account? <a style="text-decoration: none;"href="/login">Log in!</a></p>
+                    <p>Already have an account? <a style="text-decoration: none;" href="/login">Log in!</a></p>
                 </form>
             </div>
         </div>
